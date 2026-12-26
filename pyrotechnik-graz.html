@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pyrotechnik &amp; Spezialeffekte Graz – Bühnenpyro, Flammen, Konfetti | JDC Events</title>
+<title>Pyrotechnik Graz – Bühnenpyro &amp; Spezialeffekte | JDC Events</title>
 <meta name="description" content="Bühnenpyrotechnik und Spezialeffekte aus Graz: Flammen, Funken, Konfetti und CO₂ für Konzerte, Festivals und Events – mit Konzept, Genehmigungen und Betreuung vor Ort.">
 <link rel="canonical" href="https://jdc-events.at/pyrotechnik-graz">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
@@ -19,6 +19,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "@id": "https://jdc-events.at/pyrotechnik-graz#leistung", "name": "Pyrotechnik und Spezialeffekte in Graz", "serviceType": "Bühnenpyrotechnik und Spezialeffekte (SFX) für Veranstaltungen", "description": "Planung, Konzepterstellung, Genehmigungen, Umsetzung und Vermietung von Bühnenpyrotechnik und Spezialeffekten wie Flammen, Funken, Konfetti und CO₂ für Konzerte, Festivals und Veranstaltungen.", "url": "https://jdc-events.at/pyrotechnik-graz", "provider": {"@type": "LocalBusiness", "@id": "https://jdc-events.at/#firma", "name": "JDC Events", "url": "https://jdc-events.at/", "telephone": "+43 664 3897633", "address": {"@type": "PostalAddress", "addressLocality": "Graz", "postalCode": "8010", "addressRegion": "Steiermark", "addressCountry": "AT"}}, "areaServed": [{"@type": "City", "name": "Graz"}, {"@type": "AdministrativeArea", "name": "Steiermark"}, {"@type": "Country", "name": "Österreich"}, {"@type": "Country", "name": "Deutschland"}, {"@type": "Country", "name": "Schweiz"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JDC Events", "item": "https://jdc-events.at/"}, {"@type": "ListItem", "position": 2, "name": "Pyrotechnik & Spezialeffekte Graz", "item": "https://jdc-events.at/pyrotechnik-graz"}]}</script>
+<link rel="preload" href="fonts/Inter-ExtraBold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/Inter-Regular.woff" as="font" type="font/woff" crossorigin>
 <style>
 @font-face{font-family:Inter;font-style:normal;font-weight:300;font-display:swap;src:url(fonts/Inter-Light.woff) format('woff')}
 @font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/Inter-Regular.woff) format('woff')}
@@ -106,6 +108,38 @@ section{scroll-margin-top:84px}
 .karte h3{margin:0;font-size:22px;font-weight:700}
 .karte p{margin:0;color:#B8B6B0;line-height:1.6;font-size:17px}
 .zurueck{font-size:15px;color:#B8B6B0}
+.kopf-anfrage{display:none}
+#seite section>div,#seite footer>div{box-sizing:border-box}
+.nachweis{margin:0;font-size:15px;line-height:1.5;font-weight:500;color:#E4E2DC}
+.kontakt-link{display:inline-flex;align-items:center;min-height:44px}
+@media (max-width:880px){.kopf .kopf-anfrage{display:inline-flex;min-height:44px;padding:10px 16px;font-size:15px;margin-left:auto}.kopf-innen{gap:12px}}
+@media (min-width:881px) and (max-width:1080px){.kopf-menue{gap:18px;font-size:14px}}
+@media (max-width:600px){
+  .hero-inhalt{padding-top:120px;padding-bottom:48px;gap:22px}
+  #seite section>div[style*="padding: 104px"],#seite section>.inhalt{padding-top:72px!important;padding-bottom:72px!important}
+  #referenzen article{padding:10px!important;gap:8px!important}
+  #referenzen article>div{gap:8px!important}
+  #referenzen article img{height:230px!important}
+  #referenzen article>div[style*="grid"],#referenzen .mehr-raster{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+  #referenzen article>div[style*="grid"] img,#referenzen .mehr-raster img{height:160px!important}
+  #referenzen article>div[style*="grid"] img:last-child:nth-child(odd){grid-column:1/-1;height:200px!important}
+  #seite img[src="img/johannes.jpg"]{height:420px!important}
+}
+/* Dezente Animationen, nur wenn das Gerät Bewegung erlaubt */
+@media (prefers-reduced-motion:no-preference){
+  .hero-bild{animation:hero-zoom 9s cubic-bezier(.2,.6,.3,1) both}
+  .hero-inhalt>*{animation:hero-text .7s cubic-bezier(.22,.8,.24,1) both}
+  .hero-inhalt>:nth-child(2){animation-delay:.08s}.hero-inhalt>:nth-child(3){animation-delay:.16s}.hero-inhalt>:nth-child(n+4){animation-delay:.24s}
+  @keyframes hero-zoom{from{transform:scale(1.08)}to{transform:none}}
+  @keyframes hero-text{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  #referenzen img.warte{opacity:0;transform:translateY(18px)}
+  #referenzen img.da{opacity:1;transform:none;transition:opacity .7s ease-out,transform .8s cubic-bezier(.22,.8,.24,1)}
+  .btn,#f-senden{transition:transform .18s ease-out,background-color .2s,color .2s}
+  .btn:active,#f-senden:active{transform:scale(.97)}
+  #leistungen article,.karte{transition:transform .3s cubic-bezier(.22,.8,.24,1),border-color .3s}
+  #leistungen article:active,.karte:active{border-color:#5A5A64!important}
+  @media (hover:hover){#leistungen article:hover,.karte:hover{transform:translateY(-4px);border-color:#5A5A64!important}}
+}
 </style>
 </head>
 <body>
@@ -114,15 +148,17 @@ section{scroll-margin-top:84px}
   <!-- NAV -->
   <header class="kopf" id="kopf">
     <nav class="kopf-innen" aria-label="Hauptmenü">
-      <a class="kopf-logo" href="./" aria-label="JDC Events – zur Startseite"><img src="img/logo.png" alt="JDC Events"></a>
+      <a class="kopf-logo" href="./" aria-label="JDC Events – zur Startseite"><img src="img/logo.png" width="817" height="477" alt="JDC Events"></a>
+      <a class="btn btn-hell kopf-anfrage" href="#kontakt">Anfragen</a>
       <button class="kopf-knopf" id="kopf-knopf" type="button" aria-expanded="false" aria-controls="kopf-menue">Menü<span class="kopf-knopf-linien" aria-hidden="true"><span></span></span></button>
       <div class="kopf-menue" id="kopf-menue">
-        <a href="./#leistungen">Leistungen</a>
+        <a href="pyrotechnik-graz">Pyrotechnik</a>
+        <a href="tontechnik-graz">Tontechnik</a>
         <a href="./#ueber-mich">Über mich</a>
         <a href="./#referenzen">Referenzen</a>
         <a href="./#ablauf">Ablauf</a>
         <a href="./#fragen">FAQ</a>
-        <a class="btn btn-hell" href="./#kontakt">Anfrage senden</a>
+        <a class="btn btn-hell" href="#kontakt">Anfrage senden</a>
       </div>
     </nav>
   </header>
@@ -135,7 +171,7 @@ section{scroll-margin-top:84px}
       <h1 style="margin: 0; font-weight: 800; font-size: clamp(44px, 7.5vw, 104px); line-height: 0.98; letter-spacing: -0.02em; display: flex; flex-direction: column">Pyrotechnik &amp; Effekte<span style="font-weight: 300; letter-spacing: 0">aus Graz.</span></h1>
       <p style="margin: 0; font-size: 20px; line-height: 1.55; color: #E4E2DC; max-width: 640px">Flammen, Funken, Konfetti und Bühnenpyrotechnik – von der ersten Idee über Konzept und Genehmigung bis zum Effekt auf der Bühne. Von Graz aus für Konzerte, Festivals und Veranstaltungen im ganzen DACH-Raum.</p>
       <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px">
-        <a class="btn btn-hell" href="./#kontakt">Effekte anfragen</a>
+        <a class="btn btn-hell" href="#kontakt">Effekte anfragen</a>
         <a class="btn btn-rand" href="https://wa.me/436643897633?text=Hallo%20Johannes%2C%20ich%20interessiere%20mich%20f%C3%BCr%20Effekte%20%2F%20Pyrotechnik%20f%C3%BCr%20eine%20Veranstaltung%3A%20" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg>Per WhatsApp schreiben</a>
       </div>
     </div>
@@ -184,13 +220,13 @@ section{scroll-margin-top:84px}
       </div>
       <article style="background: #0E0E10; border: 1px solid #26262C; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 16px">
         <div style="display: flex; flex-wrap: wrap; gap: 16px">
-          <img loading="lazy" decoding="async" src="img/fest-4.jpg" alt="Laser, Flammen und Feuerwerk über einer Festivalbühne" style="display: block; flex: 3 1 480px; min-width: 0; height: 440px; object-fit: cover; border-radius: 12px">
-          <img loading="lazy" decoding="async" src="img/edmund-funken.jpg" alt="Funkenfontänen hinter den Sängern bei EDMUND" style="display: block; flex: 2 1 320px; min-width: 0; height: 440px; object-fit: cover; border-radius: 12px">
+          <img loading="lazy" decoding="async" src="img/fest-4.jpg" srcset="img/fest-4-klein.jpg 900w, img/fest-4.jpg 1800w" sizes="(max-width: 600px) 100vw, 1200px" width="1800" height="1200" alt="Laser, Flammen und Feuerwerk über einer Festivalbühne" style="display: block; flex: 3 1 480px; min-width: 0; height: 440px; object-fit: cover; border-radius: 12px">
+          <img loading="lazy" decoding="async" src="img/edmund-funken.jpg" srcset="img/edmund-funken-klein.jpg 900w, img/edmund-funken.jpg 1800w" sizes="(max-width: 600px) 100vw, 1200px" width="1800" height="1219" alt="Funkenfontänen hinter den Sängern bei EDMUND" style="display: block; flex: 2 1 320px; min-width: 0; height: 440px; object-fit: cover; border-radius: 12px">
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
-          <img loading="lazy" decoding="async" src="img/edmund-drums.jpg" alt="Flammenjets bei EDMUND, Blick vom Schlagzeug ins Publikum" style="display: block; width: 100%; height: 320px; object-fit: cover; border-radius: 12px">
-          <img loading="lazy" decoding="async" src="img/fest-1.jpg" alt="Flammenjets auf einer Festivalbühne" style="display: block; width: 100%; height: 320px; object-fit: cover; border-radius: 12px">
-          <img loading="lazy" decoding="async" src="img/fest-5.jpg" alt="Goldene Fontänen hinter einem DJ-Pult" style="display: block; width: 100%; height: 320px; object-fit: cover; border-radius: 12px">
+          <img loading="lazy" decoding="async" src="img/edmund-drums.jpg" srcset="img/edmund-drums-klein.jpg 900w, img/edmund-drums.jpg 1800w" sizes="(max-width: 600px) 60vw, 480px" width="1800" height="1350" alt="Flammenjets bei EDMUND, Blick vom Schlagzeug ins Publikum" style="display: block; width: 100%; height: 320px; object-fit: cover; border-radius: 12px">
+          <img loading="lazy" decoding="async" src="img/fest-1.jpg" srcset="img/fest-1-klein.jpg 900w, img/fest-1.jpg 1800w" sizes="(max-width: 600px) 60vw, 480px" width="1800" height="1200" alt="Flammenjets auf einer Festivalbühne" style="display: block; width: 100%; height: 320px; object-fit: cover; border-radius: 12px">
+          <img loading="lazy" decoding="async" src="img/fest-5.jpg" srcset="img/fest-5-klein.jpg 900w, img/fest-5.jpg 1600w" sizes="(max-width: 600px) 60vw, 480px" width="1600" height="1067" alt="Goldene Fontänen hinter einem DJ-Pult" style="display: block; width: 100%; height: 320px; object-fit: cover; border-radius: 12px">
         </div>
         <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; padding: 8px">
           <h3 style="margin: 0; font-weight: 900; font-size: clamp(20px, 5vw, 28px); letter-spacing: 0.02em">EDMUND · FESTIVALS IM DACH-RAUM</h3>
@@ -203,7 +239,7 @@ section{scroll-margin-top:84px}
   <!-- WARUM -->
   <section style="border-bottom: 1px solid #222228">
     <div class="inhalt" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 64px; align-items: center">
-      <img loading="lazy" decoding="async" src="img/johannes.jpg" alt="Johannes de Crinis, Pyrotechniker aus Graz" style="display: block; width: 100%; height: 560px; object-fit: cover; object-position: center 45%; border-radius: 20px">
+      <img loading="lazy" decoding="async" src="img/johannes.jpg" srcset="img/johannes-klein.jpg 700w, img/johannes.jpg 1200w" sizes="(max-width: 600px) 100vw, 1200px" width="1200" height="1800" alt="Johannes de Crinis, Pyrotechniker aus Graz" style="display: block; width: 100%; height: 560px; object-fit: cover; object-position: center 45%; border-radius: 20px">
       <div style="display: flex; flex-direction: column; gap: 24px">
         <p class="kicker">Ihr Pyrotechniker aus Graz</p>
         <h2 class="h2">Johannes de Crinis<span style="font-weight: 300">, BEng</span></h2>
@@ -243,23 +279,43 @@ section{scroll-margin-top:84px}
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie früh sollte ich Pyrotechnik anfragen?", "acceptedAnswer": {"@type": "Answer", "text": "Bei Pyrotechnik sollten Sie mindestens 6 bis 8 Wochen einplanen, weil Genehmigungen Zeit brauchen. In der Hauptsaison von Mai bis September am besten noch früher. Kurzfristige Anfragen versuche ich trotzdem möglich zu machen."}}, {"@type": "Question", "name": "Kümmern Sie sich um Genehmigungen und Behörden?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Bei Pyrotechnik übernehme ich die nötigen Anmeldungen und Genehmigungen bei den Behörden und stimme mich bei Bedarf mit Location und Feuerwehr ab. Sie müssen sich darum nicht selbst kümmern."}}, {"@type": "Question", "name": "Ist Pyrotechnik auch in Innenräumen möglich?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Was in Ihrer Location genau möglich ist, hängt von Raumhöhe, Brandschutz und den Vorgaben des Hauses ab. Das klären wir vorab gemeinsam. Ist Pyrotechnik einmal nicht möglich, lässt sich mit Spezialeffekten wie Flammen oder Nebel trotzdem eine starke Show umsetzen."}}, {"@type": "Question", "name": "Kann ich Effektgeräte auch nur mieten?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, Geräte können Sie bei mir auch einfach mieten. Sprechen Sie mich dazu am besten direkt an."}}]}</script>
   </section>
 
-  <!-- CTA -->
-  <section>
-    <div class="inhalt" style="align-items: center; text-align: center; gap: 28px">
-      <h2 style="margin: 0; font-weight: 900; font-size: clamp(40px, 6vw, 72px); line-height: 1">Effekte für Ihre Show?</h2>
-      <p class="text">Schreiben Sie mir kurz Datum, Ort und Art der Veranstaltung – Sie bekommen ein Angebot mit passendem Effektkonzept.</p>
-      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px">
-        <a class="btn btn-hell" href="./#kontakt">Anfrage senden</a>
-        <a class="btn btn-rand" href="tel:+436643897633">+43 664 389 76 33</a>
+  <!-- KONTAKT -->
+  <section id="kontakt">
+    <div class="inhalt" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 48px; align-items: start">
+      <div style="display: flex; flex-direction: column; gap: 24px">
+        <p class="kicker">Kontakt</p>
+        <h2 style="margin: 0; font-weight: 900; font-size: clamp(40px, 6vw, 72px); line-height: 1">Effekte für Ihre Show?</h2>
+        <p class="text">Schreiben Sie mir kurz Datum, Ort und Art der Veranstaltung – Sie bekommen ein Angebot mit passendem Effektkonzept. Ihre Anfrage ist unverbindlich.</p>
+        <a class="btn btn-rand" href="https://wa.me/436643897633?text=Hallo%20Johannes%2C%20ich%20interessiere%20mich%20f%C3%BCr%20Effekte%20%2F%20Pyrotechnik%20f%C3%BCr%20eine%20Veranstaltung%3A%20" target="_blank" rel="noopener" style="align-self: flex-start"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg>Per WhatsApp schreiben</a>
+        <div style="display: flex; flex-direction: column; align-items: flex-start; font-size: 18px">
+          <a class="kontakt-link" href="mailto:office@jdc-events.at">office@jdc-events.at</a>
+          <a class="kontakt-link" href="tel:+436643897633">+43 664 389 76 33</a>
+          <a class="kontakt-link" href="./" style="color: #B8B6B0">← Zur Startseite von JDC Events</a>
+        </div>
       </div>
-      <a class="btn btn-rand" href="./" style="margin-top: 8px">← Zur Startseite von JDC Events</a>
+      <form id="anfrage" action="https://forminit.com/f/k96t1ripicq" method="post" novalidate style="background: #0E0E10; border: 1px solid #26262C; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 20px; min-width: 0">
+        <label for="f-name" style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500">Name<input id="f-name" name="fi-sender-fullName" type="text" autocomplete="name" required style="background: #000000; border: 1px solid #3A3A42; border-radius: 10px; padding: 14px; color: #F5F3EE; font-size: 16px; font-family: inherit"></label>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 16px">
+          <label for="f-mail" style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500">E-Mail<input id="f-mail" name="fi-sender-email" type="email" autocomplete="email" required style="background: #000000; border: 1px solid #3A3A42; border-radius: 10px; padding: 14px; color: #F5F3EE; font-size: 16px; font-family: inherit"></label>
+          <label for="f-tel" style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500"><span>Telefon<span style="color: #8A8880; font-weight: 400"> (optional)</span></span><input id="f-tel" name="fi-sender-phone" type="tel" autocomplete="tel" style="background: #000000; border: 1px solid #3A3A42; border-radius: 10px; padding: 14px; color: #F5F3EE; font-size: 16px; font-family: inherit"></label>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+          <label for="f-datum" style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500"><span>Datum<span style="color: #8A8880; font-weight: 400"> (optional)</span></span><input id="f-datum" name="fi-date-veranstaltung" type="date" style="background: #000000; border: 1px solid #3A3A42; border-radius: 10px; padding: 14px; color: #F5F3EE; font-size: 16px; font-family: inherit"></label>
+          <label for="f-gaeste" style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500"><span>Gäste ca.<span style="color: #8A8880; font-weight: 400"> (optional)</span></span><input id="f-gaeste" name="fi-number-gaeste" type="number" min="1" step="1" inputmode="numeric" style="background: #000000; border: 1px solid #3A3A42; border-radius: 10px; padding: 14px; color: #F5F3EE; font-size: 16px; font-family: inherit"></label>
+        </div>
+        <label for="f-event" style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500">Ihr Event<textarea id="f-event" name="fi-text-nachricht" rows="5" maxlength="5000" required placeholder="Art der Veranstaltung, Ort und welche Effekte Sie sich vorstellen" style="background: #000000; border: 1px solid #3A3A42; border-radius: 10px; padding: 14px; color: #F5F3EE; font-size: 16px; font-family: inherit; resize: vertical"></textarea></label>
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0">
+        <p style="margin: 0; color: #8A8880; font-size: 13px; line-height: 1.5">Mit dem Absenden werden Ihre Angaben zur Bearbeitung der Anfrage an mich übermittelt. Mehr dazu in der <a href="datenschutz.html" style="color: #B8B6B0; text-decoration: underline">Datenschutzerklärung</a>.</p>
+        <button id="f-senden" type="submit" style="background: #FFFFFF; color: #000000; border: 0; padding: 16px 28px; border-radius: 4px; font-weight: 600; font-size: 16px; cursor: pointer; min-height: 52px; font-family: inherit">Anfrage senden</button>
+        <p id="f-hinweis" role="status" aria-live="polite" style="margin: 0; color: #B8B6B0; font-size: 15px; line-height: 1.5"></p>
+      </form>
     </div>
   </section>
 
   <!-- FOOTER -->
   <footer style="border-top: 1px solid #222228">
     <div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #8A8880">
-      <div style="display: flex; align-items: center; gap: 16px"><img src="img/logo.png" alt="JDC Events" style="display: block; height: 32px; width: auto"><span>© 2026 Johannes de Crinis · Graz</span></div>
+      <div style="display: flex; align-items: center; gap: 16px"><img src="img/logo.png" width="817" height="477" alt="JDC Events" style="display: block; height: 32px; width: auto"><span>© 2026 Johannes de Crinis · Graz</span></div>
       <div style="display: flex; flex-wrap: wrap; gap: 12px 24px"><a href="https://www.instagram.com/jdc___events/" style="color: #B8B6B0">Instagram</a><a href="https://www.linkedin.com/in/johannes-de-crinis-b5b843180" style="color: #B8B6B0" target="_blank" rel="noopener">LinkedIn</a><a href="https://maps.google.com/?cid=3413247819877103429" style="color: #B8B6B0" target="_blank" rel="noopener">Google</a><a href="tontechnik-graz" style="color: #B8B6B0">Tontechnik Graz</a><a href="pyrotechnik-graz" style="color: #B8B6B0">Pyrotechnik Graz</a><a href="impressum.html" style="color: #B8B6B0">Impressum</a><a href="datenschutz.html" style="color: #B8B6B0">Datenschutz</a></div>
     </div>
   </footer>
@@ -290,6 +346,42 @@ section{scroll-margin-top:84px}
   knopf.addEventListener('click',function(){setze(!kopf.classList.contains('offen'));});
   menue.addEventListener('click',function(e){if(e.target.closest('a')) setze(false);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&kopf.classList.contains('offen')){setze(false);knopf.focus();}});
+})();
+(function(){
+  var form=document.getElementById('anfrage'), btn=document.getElementById('f-senden'), hinweis=document.getElementById('f-hinweis'), busy=false;
+  function zeige(text,ok){hinweis.textContent=text;hinweis.style.color=ok?'#F5F3EE':'#FF9B8F';}
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(busy) return;
+    var name=form.elements['fi-sender-fullName'], mail=form.elements['fi-sender-email'], text=form.elements['fi-text-nachricht'];
+    if(!name.value.trim()){zeige('Bitte geben Sie Ihren Namen an.');name.focus();return;}
+    if(!mail.value.trim()||!mail.checkValidity()){zeige('Bitte geben Sie eine gültige E-Mail-Adresse an, damit ich Ihnen antworten kann.');mail.focus();return;}
+    if(!text.value.trim()){zeige('Bitte beschreiben Sie kurz Ihr Event.');text.focus();return;}
+    var fd=new FormData(form);
+    ['fi-sender-phone','fi-date-veranstaltung','fi-number-gaeste'].forEach(function(n){if(!String(fd.get(n)||'').trim()) fd.delete(n);});
+    busy=true; btn.disabled=true; btn.textContent='Wird gesendet …'; zeige('',true);
+    fetch(form.action,{method:'POST',body:fd,headers:{'Accept':'application/json'}})
+      .then(function(r){return r.json().catch(function(){return {};}).then(function(d){return {status:r.status,data:d};});})
+      .then(function(res){
+        var d=res.data||{};
+        var ok=res.status<400 && !d.error && (d.success===true || (d.submission&&d.submission.hashId) || d.hashId);
+        if(ok){form.reset();zeige('Danke! Ihre Anfrage ist bei mir angekommen. Ich melde mich so bald wie möglich bei Ihnen.',true);}
+        else if(res.status===429||d.error==='TOO_MANY_REQUESTS'){zeige('Bitte warten Sie ein paar Sekunden und senden Sie dann noch einmal.');}
+        else{console.error('Forminit',res.status,d);zeige('Das hat leider nicht geklappt. Bitte schreiben Sie mir direkt an office@jdc-events.at oder per WhatsApp.');}
+      })
+      .catch(function(err){console.error(err);zeige('Das hat leider nicht geklappt. Bitte prüfen Sie Ihre Internetverbindung oder schreiben Sie mir direkt an office@jdc-events.at.');})
+      .then(function(){busy=false;btn.disabled=false;btn.textContent='Anfrage senden';});
+  });
+})();
+(function(){
+  if(!('IntersectionObserver' in window)||!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting) return;
+    io.unobserve(e.target); e.target.classList.add('da'); e.target.classList.remove('warte');
+  });},{rootMargin:'100000px 0px 0px 0px',threshold:0});
+  document.querySelectorAll('#referenzen article>div img,#referenzen article>img').forEach(function(b){
+    if(b.getBoundingClientRect().top>innerHeight){b.classList.add('warte');io.observe(b);}
+  });
 })();
 </script>
 </body>
