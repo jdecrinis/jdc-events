@@ -129,6 +129,30 @@ section{scroll-margin-top:84px}
   #leistungen article:active,.karte:active{border-color:#5A5A64!important}
   @media (hover:hover){#leistungen article:hover,.karte:hover{transform:translateY(-4px);border-color:#5A5A64!important}}
 }
+/* Zündschnur: ein Funke läuft die Linie entlang und zündet die vier Punkte */
+.zuender-rahmen{max-width:1200px;margin:-104px auto 0;padding:0 24px 104px}
+.zuender{position:relative;padding-top:170px}
+.zuender canvas{position:absolute;top:0;left:-20px;width:calc(100% + 40px);height:100%;pointer-events:none;z-index:1}
+.schnur{position:absolute;left:0;right:0;top:170px;height:2px;background:#3A3A42}
+.schnur i{position:absolute;inset:0;background:linear-gradient(90deg,#FFB347,#FFF1D0);transform-origin:0 0}
+.zuender ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px}
+.zuender li{position:relative;padding-top:30px;display:flex;flex-direction:column;gap:10px}
+.zuender li::before{content:"";position:absolute;left:0;top:-5px;width:12px;height:12px;border-radius:50%;background:#FFE2A8;box-shadow:0 0 18px 3px rgba(255,170,60,.55)}
+.zuender strong{font-weight:800;font-size:clamp(28px,2.9vw,38px);line-height:1.05;letter-spacing:-.02em}
+.zuender li span{color:#B8B6B0;font-size:17px;line-height:1.5}
+.zuender li>*{transition:opacity .5s ease-out}
+.zuender li::before{transition:background .25s,box-shadow .5s}
+.zuender li.aus>*{opacity:.3}
+.zuender li.aus::before{background:#3A3A42;box-shadow:none}
+@media (max-width:1080px){
+  .zuender{padding-top:56px}
+  .schnur{left:5px;right:auto;top:70px;bottom:auto;width:2px;height:var(--laenge,calc(100% - 146px))}
+  .schnur i{background:linear-gradient(180deg,#FFB347,#FFF1D0)}
+  .zuender ul{grid-template-columns:minmax(0,1fr);gap:36px}
+  .zuender li{padding:0 0 0 36px;gap:6px}
+  .zuender li::before{top:9px}
+  .zuender strong{font-size:32px}
+}
 </style>
 </head>
 <body>
@@ -214,12 +238,18 @@ section{scroll-margin-top:84px}
         <p style="margin: 0; font-size: 18px; line-height: 1.65; color: #B8B6B0">Veranstaltungstechnik begleitet mich, seit ich klein bin. Im Theater habe ich zum ersten Mal erlebt, was Licht, Ton und Effekte aus einem Abend machen können. Daraus wurde ein Studium im Bereich Event Engineering und 2018 der Schritt in die Selbstständigkeit.</p>
         <p style="margin: 0; font-size: 18px; line-height: 1.65; color: #B8B6B0">Mein Anspruch ist eine perfekte Show. Genauigkeit und Liebe zum Detail prägen jeden meiner Jobs, von der Planung bis zum letzten Cue.</p>
         <p style="margin: 0; font-size: 18px; line-height: 1.65; color: #B8B6B0">Ich arbeite grundsätzlich selbst an jedem Projekt. Wenn es größer wird, greife ich auf einen riesigen Pool an Kolleginnen und Kollegen zurück, mit denen jeder Job einzigartig wird.</p>
-        <ul style="list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
-          <li style="background: #0E0E10; border: 1px solid #26262C; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: Inter, sans-serif; font-weight: 800; font-size: 24px; color: #FFFFFF">2018</span><span style="color: #B8B6B0; font-size: 14px">selbstständig seit</span></li>
-          <li style="background: #0E0E10; border: 1px solid #26262C; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: Inter, sans-serif; font-weight: 800; font-size: 20px">Event Engineering</span><span style="color: #B8B6B0; font-size: 14px">Studium</span></li>
-          <li style="background: #0E0E10; border: 1px solid #26262C; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: Inter, sans-serif; font-weight: 800; font-size: 20px">Pyrotechnik</span><span style="color: #B8B6B0; font-size: 14px">Scheine &amp; Weiterbildungen</span></li>
-          <li style="background: #0E0E10; border: 1px solid #26262C; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: Inter, sans-serif; font-weight: 800; font-size: 20px">Tonsysteme</span><span style="color: #B8B6B0; font-size: 14px">Weiterbildungen</span></li>
+      </div>
+    </div>
+    <div class="zuender-rahmen">
+      <div class="zuender" id="zuender">
+        <div class="schnur" aria-hidden="true"><i></i></div>
+        <ul>
+          <li><strong>Erfahren</strong><span>Seit 2018 selbstständig in der Eventtechnik.</span></li>
+          <li><strong>Sicher</strong><span>Pyrotechnik nur mit den nötigen Scheinen.</span></li>
+          <li><strong>Unkompliziert</strong><span>Um die Pyro-Genehmigungen kümmere ich mich.</span></li>
+          <li><strong>Mobil</strong><span>Von Graz aus in Österreich, Deutschland und der Schweiz.</span></li>
         </ul>
+        <canvas aria-hidden="true"></canvas>
       </div>
     </div>
   </section>
@@ -507,6 +537,55 @@ section{scroll-margin-top:84px}
   });},{rootMargin:'100000px 0px 0px 0px',threshold:0});
   document.querySelectorAll('#referenzen article>div img,#referenzen article>img').forEach(function(b){
     if(b.getBoundingClientRect().top>innerHeight){b.classList.add('warte');io.observe(b);}
+  });
+})();
+(function(){
+  var box=document.getElementById('zuender');
+  if(!box) return;
+  var li=[].slice.call(box.querySelectorAll('li')), schnur=box.querySelector('.schnur'), glut=schnur.firstElementChild, cv=box.querySelector('canvas'), cx=cv.getContext&&cv.getContext('2d');
+  function hoch(){return getComputedStyle(box.querySelector('ul')).gridTemplateColumns.split(' ').length===1;}
+  function masse(){
+    var b=box.getBoundingClientRect(), v=hoch(), k=li.map(function(l){var r=l.getBoundingClientRect();return v?{x:6,y:r.top-b.top+15}:{x:r.left-b.left+6,y:r.top-b.top+1};});
+    if(v) schnur.style.setProperty('--laenge',(k[3].y-k[0].y)+'px');
+    return {v:v,k:k,w:b.width,h:b.height};
+  }
+  masse(); addEventListener('resize',masse);
+  if(!cx||!('IntersectionObserver' in window)||!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var F=['#FFF6DF','#FFD98A','#FFB347','#FF8A2B'], teile=[], raf=0, letzte=0, lauf=null, dichte=1;
+  function funke(x,y,wi,v,leben){teile.push({x:x,y:y,vx:Math.cos(wi)*v,vy:Math.sin(wi)*v,t:0,l:leben*(.5+Math.random()*.6),f:F[Math.random()*4|0],d:1+Math.random()*1.2});}
+  function fontaene(p,n,m){for(var i=0;i<n;i++){
+    var wi=m.v?-Math.PI*(.08+Math.random()*.3):-Math.PI/2+(Math.random()-.5)*.5;
+    funke(p.x,p.y,wi,(m.v?170:210)+Math.random()*(m.v?230:260),m.v?.8:1);}}
+  function zeichne(z){
+    var dt=Math.min(.04,(z-letzte)/1000||.016); letzte=z;
+    cx.setTransform(1,0,0,1,0,0); cx.clearRect(0,0,cv.width,cv.height); cx.setTransform(dichte,0,0,dichte,20*dichte,0); cx.globalCompositeOperation='lighter'; cx.lineCap='round';
+    if(lauf){
+      lauf.t+=dt; var m=lauf.m, p=Math.min(1,lauf.t/lauf.dauer), a=m.k[0], ende=m.v?m.k[3].y:m.w, pos=m.v?a.y+(ende-a.y)*p:ende*p, sx=m.v?a.x:pos, sy=m.v?pos:a.y;
+      glut.style.transform=m.v?'scaleY('+p+')':'scaleX('+p+')';
+      for(var i=0;i<4;i++) funke(sx,sy,Math.random()*6.283,30+Math.random()*110,.3);
+      var g=cx.createRadialGradient(sx,sy,0,sx,sy,26); g.addColorStop(0,'rgba(255,240,205,.95)'); g.addColorStop(.25,'rgba(255,180,80,.5)'); g.addColorStop(1,'rgba(255,140,40,0)');
+      cx.fillStyle=g; cx.fillRect(sx-26,sy-26,52,52);
+      m.k.forEach(function(k,n){if(!lauf.an[n]&&pos>=(m.v?k.y:k.x)-1){lauf.an[n]=z;li[n].classList.remove('aus');}
+        if(lauf.an[n]&&z-lauf.an[n]<420) fontaene(k,5,m);});
+      if(p>=1&&z-lauf.an[3]>420) lauf=null;
+    }
+    teile=teile.filter(function(q){return (q.t+=dt)<q.l;});
+    teile.forEach(function(q){q.vy+=430*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;cx.globalAlpha=Math.pow(1-q.t/q.l,.7);cx.strokeStyle=q.f;cx.lineWidth=q.d;cx.beginPath();cx.moveTo(q.x,q.y);cx.lineTo(q.x-q.vx*.022,q.y-q.vy*.022);cx.stroke();});
+    cx.globalAlpha=1;
+    if(lauf||teile.length) raf=requestAnimationFrame(zeichne); else {raf=0;cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);}
+  }
+  function start(){var b=box.getBoundingClientRect();dichte=Math.min(2,devicePixelRatio||1);cv.width=(b.width+40)*dichte;cv.height=b.height*dichte;if(!raf){letzte=performance.now();raf=requestAnimationFrame(zeichne);}}
+  function fertig(){li.forEach(function(l){l.classList.remove('aus');});glut.style.transform='';}
+  li.forEach(function(l){l.classList.add('aus');}); glut.style.transform=hoch()?'scaleY(0)':'scaleX(0)';
+  var io=new IntersectionObserver(function(e){
+    if(!e[0].isIntersecting) return;
+    io.disconnect(); lauf={t:0,dauer:2.8,m:masse(),an:[]}; start(); setTimeout(fertig,5000);
+  },{threshold:.55});
+  io.observe(box);
+  li.forEach(function(l,n){
+    function nochmal(){if(lauf||l.classList.contains('aus')||teile.length>250) return; var m=masse(); start(); fontaene(m.k[n],45,m);}
+    l.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse') nochmal();});
+    l.addEventListener('click',nochmal);
   });
 })();
 </script>
